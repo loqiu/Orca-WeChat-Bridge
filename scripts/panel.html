@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>微信 ClawBot</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; padding: 18px 14px; color: var(--orca-foreground, CanvasText); background: var(--orca-background, Canvas); font: 14px/1.5 system-ui, sans-serif }
+main { max-width: 26rem; margin: auto }
+h1 { margin: 0 0 16px; font-size: 1.1rem }
+label { display: block; margin-bottom: 4px }
+select, input, button { width: 100%; min-height: 36px; font: inherit; border-radius: 5px }
+select, input { color: inherit; background: var(--orca-card, Canvas); border: 1px solid var(--orca-border, GrayText); padding: 6px }
+button { margin-top: 10px; border: 1px solid var(--orca-border, GrayText); background: var(--orca-primary, ButtonFace); color: var(--orca-primary-foreground, ButtonText); cursor: pointer }
+button:disabled { opacity: .6; cursor: default }
+#code { display: block; width: min(100%, 248px); height: auto; margin: 16px auto; image-rendering: pixelated }
+[hidden], #code[hidden] { display: none }
+#notice { color: var(--orca-destructive, CanvasText) }
+</style>
+</head>
+<body><main>
+<h1>连接个人微信</h1>
+<form id="bind"><label for="bot">接收消息的 Bot</label><select id="bot" required></select>
+<button id="start" disabled>显示绑定二维码</button></form>
+<p id="status" role="status">正在读取绑定状态…</p>
+<ul id="unknown" aria-live="polite" hidden></ul>
+<button id="disconnect" type="button" hidden>断开绑定</button>
+<img id="code" hidden alt="用本人微信扫描的绑定二维码">
+<form id="verify" hidden><label for="digits">微信上显示的 PIN</label>
+<input id="digits" type="password" inputmode="numeric" pattern="[0-9]+" autocomplete="off" required>
+<button id="submit-pin">验证</button></form>
+<p id="notice" role="alert"></p>
+</main>
+<script src="./qrcode.js"></script>
+<script src="./panel.js"></script>
+</body></html>

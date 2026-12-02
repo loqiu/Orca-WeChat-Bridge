@@ -1,0 +1,15 @@
+{
+  "manifestVersion": 2,
+  "pluginApi": 1,
+  "id": "wechat-binding",
+  "name": "微信 ClawBot",
+  "version": "0.1.0",
+  "description": "将本人微信的一对一对话连接到所选 Orca Bot。",
+  "engines": { "orca": ">=1.4.284" },
+  "execution": "trusted-worker",
+  "main": "worker.mjs",
+  "capabilities": [{ "kind": "secrets:own" }, { "kind": "storage:own" }],
+  "contributes": {
+    "panels": [{ "id": "wechat", "title": "微信 ClawBot", "icon": "link", "entry": "panel.html" }]
+  }
+}
