@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_FILES = (
     "binding.mjs", "delivery.mjs", "ilink.mjs", "orca-plugin.json", "orca.mjs",
-    "panel.html", "panel.js", "worker.mjs", "worker.test.ts", "LICENSES/qrcode-generator.txt",
+    "panel.html", "panel.js", "worker.mjs", "worker.test.ts", "LICENSE", "LICENSES/qrcode-generator.txt",
 )
 
 

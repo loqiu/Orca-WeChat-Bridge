@@ -1,7 +1,7 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 
 export const LOGIN_ORIGIN = 'https://ilinkai.weixin.qq.com';
-const baseInfo = { channel_version: '2.4.10/orca-0.1.0', bot_agent: 'Orca/0.1.0' };
+const baseInfo = { channel_version: '2.4.10/orca-0.1.1', bot_agent: 'Orca/0.1.1' };
 const idFields = new Set(['message_id', 'msg_id', 'svr_id']);
 export const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 
