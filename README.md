@@ -1,13 +1,13 @@
-# WeChat Bridge 0.1.0
+# WeChat Bridge 0.1.1
 
 在微信的 ClawBot 一对一对话发文字，让选定的 Orca Bot 在原对话回复。侧栏名称为「微信 ClawBot」。此版本适用于 Windows 本机 Orca Desktop 1.4.284 或更高版本，需要一个可用的本机 Bot，并能连接微信 iLink。
 
 ## 从 ZIP 安装
 
-将 `WeChat-Bridge-0.1.0.zip` 和对应的 `.zip.sha256` 放在同一目录，在该目录打开 PowerShell。此方式已包含二维码生成器，无需安装 Node.js 开发工具或 npm 依赖。
+将 `WeChat-Bridge-0.1.1.zip` 和对应的 `.zip.sha256` 放在同一目录，在该目录打开 PowerShell。此方式已包含二维码生成器，无需安装 Node.js 开发工具或 npm 依赖。
 
 ```powershell
-$zip = Get-Item -LiteralPath .\WeChat-Bridge-0.1.0.zip
+$zip = Get-Item -LiteralPath .\WeChat-Bridge-0.1.1.zip
 $expected = ((Get-Content -Raw -LiteralPath ($zip.FullName + '.sha256')).Trim() -split '\s+')[0]
 if ($expected -notmatch '^[a-fA-F0-9]{64}$' -or (Get-FileHash -LiteralPath $zip.FullName -Algorithm SHA256).Hash -ne $expected) { throw 'ZIP 校验失败' }
 $dest = Join-Path $zip.DirectoryName ('WeChat-Bridge-' + [guid]::NewGuid().ToString('N'))
@@ -48,7 +48,11 @@ orca plugin install loqiu/Orca-WeChat-Bridge --ref $commit --environment local -
 
 此插件是以当前用户身份运行的独立 Node.js 进程（`trusted-worker`）。它通过 HTTPS 与微信 iLink 交互以扫码、收信和回信，并调用本机 Orca CLI 列出 Bot、投递文字、读取专用会话历史及投递回执。投递正文会短暂写入系统临时目录，调用结束后清理。微信上发给 Bot 的文字会进入该 Bot 的 Orca 会话。
 
-清单申请 `secrets:own` 和 `storage:own`。前者保存绑定凭据和收信游标，后者保存会话映射、消息处理状态及去重信息。侧栏通过 worker 处理这些操作。二维码由随包的 qrcode-generator 2.0.4 在本机生成，其上游许可位于插件目录的 `LICENSES/qrcode-generator.txt`。
+清单申请 `secrets:own` 和 `storage:own`。前者保存绑定凭据和收信游标，后者保存会话映射、消息处理状态及去重信息。侧栏通过 worker 处理这些操作。二维码由随包的 qrcode-generator 2.0.4 在本机生成。
+
+## 许可证
+
+WeChat Bridge 自有源码采用 MIT 许可证，全文见插件目录的 `LICENSE`。随包的 qrcode-generator 2.0.4 依其原有 MIT 许可证分发，版权归 Kazuhiko Arase，全文见同一目录下的 `LICENSES/qrcode-generator.txt`。
 
 ## 从源码构建
 
@@ -60,4 +64,4 @@ npm.cmd test
 python scripts/package-release.py
 ```
 
-`npm.cmd test` 会先从锁定依赖和侧栏模板重建根目录的 `panel.html`。出包脚本只收录安装所需的插件文件、二维码许可及本说明，输出到 `release/`。
+`npm.cmd test` 会先从锁定依赖和侧栏模板重建根目录的 `panel.html`。出包脚本收录安装所需的插件文件、上述两份许可证及本说明，输出到 `release/`。
